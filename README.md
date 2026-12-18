@@ -45,15 +45,17 @@ skin-lesion-classification/
 ├─ models/
 │  ├─ best_model.pth             # 最佳模型权重（含结构元信息）
 │  └─ model_config.json          # 类别顺序、输入尺寸、归一化参数等
-├─ report/
+├─ 项目报告/
 │  ├─ 项目设计报告.docx          # Word 版项目设计报告
-│  ├─ figures/                   # 报告插图
-│  └─ screenshots/               # 运行截图（TensorBoard、前端、推理结果）
+│  ├─ 图表/                      # 报告插图（流程图、类别分布、网络结构、训练曲线、混淆矩阵等）
+│  └─ 截图/                      # 运行截图（TensorBoard、前端推理页面）
 ├─ video/
 │  ├─ 25大数据(本)_皮肤病变图像分类_演示.mp4   # 演示视频（5 分 46 秒，1080p，含配音字幕）
 │  └─ 演示视频链接.txt            # 视频说明与可选网盘链接
 └─ checksums.txt                 # 关键文件 SHA-256
 ```
+
+> 说明：为方便中文批阅，报告相关目录统一使用中文命名——`项目报告/` 对应项目要求示例结构中的 `report/`，`项目设计报告.docx` 即 `report/项目设计报告.docx`；其余目录（`src/`、`frontend/`、`dataset/`、`runs/`、`models/`、`video/`）与要求完全一致。
 
 ## 3. 环境安装
 
@@ -238,7 +240,7 @@ net, meta, state = load_checkpoint("models/best_model.pth", map_location="cpu")
 
 - 推理耗时：`evaluate.py` 测得 batch=1 单图前向均值 37.1 ms / 中位数 32.4 ms / P95 47.5 ms（四核 CPU）；`test_system.py` 测得 `/predict` 接口端到端（含网络与预处理）均值 52.2 ms / P95 70.0 ms。
 - 系统自测：`src/test_system.py` 13 项功能、异常与性能测试全部通过（`runs/system_test/test_results.json`）。
-- 混淆矩阵、每类指标图、正确/错误案例图见 `runs/eval_resnet/` 与 `report/figures/`；完整分析见 `report/项目设计报告.docx` 第 7、8 章。
+- 混淆矩阵、每类指标图、正确/错误案例图见 `runs/eval_resnet/` 与 `项目报告/图表/`；完整分析见 `项目报告/项目设计报告.docx` 第 7、8 章。
 
 ## 12. 已知问题
 
