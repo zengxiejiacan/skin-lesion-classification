@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>皮肤病变图像分类系统 · PyTorch</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M8 13.5c1.2-1.8 2.6-2.7 4-2.7s2.8.9 4 2.7"></path>
+          <circle cx="9.2" cy="9.6" r="1"></circle>
+          <circle cx="14.8" cy="9.6" r="1"></circle>
+        </svg>
+      </div>
+      <div>
+        <h1>皮肤病变图像分类系统</h1>
+        <p class="subtitle">基于 PyTorch · HAM10000 七分类 · 实时推理</p>
+      </div>
+    </div>
+    <div class="status-group">
+      <span id="statusPill" class="pill pill-pending"><i class="dot"></i><span id="statusText">模型加载中…</span></span>
+      <span class="pill pill-ghost" id="versionPill">版本 --</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-note">
+      <strong>使用说明：</strong>上传一张皮肤镜图片或使用摄像头拍摄，系统会调用本地保存的 PyTorch 模型
+      <code>models/best_model.pth</code> 实时推理，返回预测类别、置信度、Top-3 概率与推理耗时。
+      本系统仅用于课程学习与辅助参考，<b>不能替代专业医生的诊断</b>。
+    </section>
+
+    <div class="main-grid">
+      <!-- 左侧：上传与预览 -->
+      <section class="card upload-card">
+        <div class="card-head">
+          <h2><span class="step">1</span>选择图片</h2>
+          <span class="hint" id="fileRuleHint">支持 JPG / PNG / BMP / WEBP，单张不超过 8 MB</span>
+        </div>
+
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="点击或拖拽上传图片">
+          <input type="file" id="fileInput" accept=".jpg,.jpeg,.png,.bmp,.webp,image/jpeg,image/png,image/bmp,image/webp" hidden />
+          <div id="dropEmpty" class="drop-empty">
+            <div class="drop-icon">
+              <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 16V4"></path><path d="M7 9l5-5 5 5"></path>
+                <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path>
+              </svg>
+            </div>
+            <p class="drop-title">点击上传图片，或将图片拖拽到此处</p>
+            <p class="drop-sub">也可以点击下方按钮调用摄像头实时拍摄</p>
+          </div>
+          <div id="previewWrap" class="preview-wrap hidden">
+            <img id="previewImg" alt="待预测图片预览" />
+          </div>
+        </div>
+
+        <div class="upload-actions">
+          <button id="chooseBtn" class="btn btn-outline" type="button">选择图片</button>
+          <button id="cameraBtn" class="btn btn-outline" type="button">调用摄像头</button>
+          <button id="resetBtn" class="btn btn-ghost" type="button" disabled>重新选择</button>
+        </div>
+
+        <div id="fileMeta" class="file-meta hidden">
+          <div><span class="meta-label">文件名</span><span id="metaName">--</span></div>
+          <div><span class="meta-label">大小</span><span id="metaSize">--</span></div>
+          <div><span class="meta-label">格式</span><span id="metaType">--</span></div>
+          <div><span class="meta-label">尺寸</span><span id="metaDim">--</span></div>
+        </div>
+
+        <div id="clientError" class="alert alert-error hidden" role="alert"></div>
+
+        <button id="predictBtn" class="btn btn-primary btn-block" type="button" disabled>
+          <span class="btn-text">开始预测</span>
+          <span class="spinner hidden" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <!-- 右侧：预测结果 -->
+      <section class="card result-card">
+        <div class="card-head">
+          <h2><span class="step">2</span>预测结果</h2>
+          <span class="hint" id="resultSource">等待上传图片</span>
+        </div>
+
+        <div id="stateIdle" class="state state-idle">
+          <div class="idle-icon">🔬</div>
+          <p>尚未进行预测</p>
+          <p class="state-sub">上传图片后点击“开始预测”，结果将由后端模型实时计算并返回</p>
+        </div>
+
+        <div id="stateLoading" class="state state-loading hidden">
+          <div class="loader"></div>
+          <p>正在调用模型推理，请稍候…</p>
+        </div>
+
+        <div id="stateError" class="state state-error hidden">
+          <div class="err-icon">!</div>
+          <p id="errorText">预测失败，请重试</p>
+          <button id="retryBtn" class="btn btn-outline" type="button">再次预测</button>
+        </div>
+
+        <div id="stateResult" class="state-result hidden">
+          <div id="lowConfBanner" class="alert alert-warn hidden">
+            模型置信度较低，结果不确定性较大，建议人工复核或更换更清晰的图片。
+          </div>
+          <div class="result-main">
+            <div class="result-label">预测类别</div>
+            <div class="result-class">
+              <span id="predCode" class="class-code">--</span>
+              <div class="class-names">
+                <div id="predCn" class="class-cn">--</div>
+                <div id="predEn" class="class-en">--</div>
+              </div>
+            </div>
+            <div class="conf-row">
+              <div class="conf-block">
+                <span class="conf-label">置信度</span>
+                <span id="predConf" class="conf-value">--</span>
+              </div>
+              <div class="conf-block">
+                <span class="conf-label">推理耗时</span>
+                <span id="predLatency" class="conf-value">--</span>
+              </div>
+              <div class="conf-block">
+                <span class="conf-label">模型版本</span>
+                <span id="predModel" class="conf-value small">--</span>
+              </div>
+            </div>
+            <div class="conf-bar"><div id="confBarFill" class="conf-bar-fill"></div></div>
+          </div>
+
+          <div class="top3">
+            <div class="section-title">Top-3 预测概率</div>
+            <div id="top3List"></div>
+          </div>
+
+          <div class="advice">
+            <div class="section-title">结果说明与建议</div>
+            <p id="adviceText">--</p>
+          </div>
+
+          <div class="result-actions">
+            <button id="againBtn" class="btn btn-primary" type="button">再次预测</button>
+            <button id="pickAgainBtn" class="btn btn-outline" type="button">更换图片</button>
+          </div>
+          <p class="disclaimer" id="disclaimerText">结果由本地 PyTorch 模型实时推理得到，仅供课程学习与辅助参考，不能替代医生诊断。</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 底部信息区 -->
+    <div class="info-grid">
+      <section class="card info-card">
+        <h3>模型信息</h3>
+        <ul class="info-list" id="modelInfoList">
+          <li><span>模型名称</span><b id="infoModelName">--</b></li>
+          <li><span>网络结构</span><b id="infoArch">--</b></li>
+          <li><span>输入尺寸</span><b id="infoInput">--</b></li>
+          <li><span>参数量</span><b id="infoParams">--</b></li>
+          <li><span>运行设备</span><b id="infoDevice">--</b></li>
+          <li><span>验证集 Macro-F1</span><b id="infoValF1">--</b></li>
+          <li><span>权重文件</span><b id="infoCkpt">--</b></li>
+        </ul>
+      </section>
+
+      <section class="card info-card">
+        <h3>数据集与类别</h3>
+        <p class="info-text">
+          数据来源于公开真实数据集 <b>HAM10000</b>（Tschandl 等，2018，哈佛 Dataverse，doi:10.7910/DVN/DBW86T），
+          共 7 类皮肤镜图像，按病灶编号整组划分为训练集 / 验证集 / 测试集，避免同一病灶跨集合造成数据泄漏。
+        </p>
+        <div class="class-chips" id="classChips"></div>
+      </section>
+
+      <section class="card info-card">
+        <h3>测试样例（点击可预测）</h3>
+        <p class="info-text">以下为测试集中未参与训练的样例图片，点击任意一张即可自动上传并预测。</p>
+        <div class="sample-grid" id="sampleGrid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 摄像头弹窗 -->
+  <div id="cameraModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="摄像头拍摄">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>摄像头拍摄</h3>
+        <button id="closeCamera" class="icon-btn" type="button" aria-label="关闭">×</button>
+      </div>
+      <div class="video-wrap">
+        <video id="video" autoplay playsinline muted></video>
+      </div>
+      <p class="modal-hint" id="cameraHint">请将皮肤病变区域置于画面中央，保持光线充足、对焦清晰。</p>
+      <div class="modal-actions">
+        <button id="captureBtn" class="btn btn-primary" type="button">拍照并预测</button>
+        <button id="cancelCamera" class="btn btn-ghost" type="button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <span>深度学习案例项目 · 皮肤病变图像分类 · 学号 202311055444 · 曾谢佳灿</span>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
