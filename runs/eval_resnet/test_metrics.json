@@ -1,0 +1,377 @@
+{
+  "checkpoint": "models/best_model.pth",
+  "split": "test",
+  "n_samples": 1500,
+  "accuracy": 0.812,
+  "macro_precision": 0.6281716576791584,
+  "macro_recall": 0.6162922174765074,
+  "macro_f1": 0.6041833262567445,
+  "weighted_f1": 0.8025417740068708,
+  "top3_accuracy": 0.9573333333333334,
+  "per_class": {
+    "akiec": {
+      "precision": 0.32967032967032966,
+      "recall": 0.6122448979591837,
+      "f1": 0.42857142857142855,
+      "support": 49
+    },
+    "bcc": {
+      "precision": 0.6833333333333333,
+      "recall": 0.5324675324675324,
+      "f1": 0.5985401459854015,
+      "support": 77
+    },
+    "bkl": {
+      "precision": 0.6931818181818182,
+      "recall": 0.3696969696969697,
+      "f1": 0.48221343873517786,
+      "support": 165
+    },
+    "df": {
+      "precision": 0.34782608695652173,
+      "recall": 0.5,
+      "f1": 0.41025641025641024,
+      "support": 16
+    },
+    "mel": {
+      "precision": 0.6744186046511628,
+      "recall": 0.5209580838323353,
+      "f1": 0.5878378378378378,
+      "support": 167
+    },
+    "nv": {
+      "precision": 0.8960441582336707,
+      "recall": 0.9691542288557214,
+      "f1": 0.9311663479923518,
+      "support": 1005
+    },
+    "vasc": {
+      "precision": 0.7727272727272727,
+      "recall": 0.8095238095238095,
+      "f1": 0.7906976744186046,
+      "support": 21
+    }
+  },
+  "confusion_matrix": [
+    [
+      30,
+      4,
+      3,
+      2,
+      5,
+      5,
+      0
+    ],
+    [
+      18,
+      41,
+      1,
+      6,
+      2,
+      8,
+      1
+    ],
+    [
+      21,
+      8,
+      61,
+      4,
+      24,
+      47,
+      0
+    ],
+    [
+      2,
+      1,
+      0,
+      8,
+      2,
+      3,
+      0
+    ],
+    [
+      14,
+      4,
+      11,
+      2,
+      87,
+      49,
+      0
+    ],
+    [
+      5,
+      0,
+      12,
+      1,
+      9,
+      974,
+      4
+    ],
+    [
+      1,
+      2,
+      0,
+      0,
+      0,
+      1,
+      17
+    ]
+  ],
+  "class_order": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "latency_batch1": {
+    "mean_ms": 37.10762000797937,
+    "median_ms": 32.39994999603368,
+    "p95_ms": 47.52682999824173
+  },
+  "eval_seconds": 42.04,
+  "model_name": "SkinLesionResNet18",
+  "arch": "resnet18",
+  "input_size": 112,
+  "params_total": 11180103,
+  "best_epoch": 6,
+  "run_name": "resnet18_freeze1_112",
+  "cases": {
+    "correct": [
+      {
+        "image_id": "ISIC_0025358",
+        "path": "dataset\\test\\akiec\\ISIC_0025358.jpg",
+        "y_true": "akiec",
+        "y_pred": "akiec",
+        "y_true_cn": "光化性角化病 / 鲍恩病",
+        "y_pred_cn": "光化性角化病 / 鲍恩病",
+        "conf": 0.812,
+        "top3": [
+          {
+            "class": "akiec",
+            "score": 0.812
+          },
+          {
+            "class": "df",
+            "score": 0.0817
+          },
+          {
+            "class": "bkl",
+            "score": 0.0458
+          }
+        ]
+      },
+      {
+        "image_id": "ISIC_0025780",
+        "path": "dataset\\test\\akiec\\ISIC_0025780.jpg",
+        "y_true": "akiec",
+        "y_pred": "akiec",
+        "y_true_cn": "光化性角化病 / 鲍恩病",
+        "y_pred_cn": "光化性角化病 / 鲍恩病",
+        "conf": 0.9295,
+        "top3": [
+          {
+            "class": "akiec",
+            "score": 0.9295
+          },
+          {
+            "class": "bkl",
+            "score": 0.0421
+          },
+          {
+            "class": "df",
+            "score": 0.0096
+          }
+        ]
+      },
+      {
+        "image_id": "ISIC_0025825",
+        "path": "dataset\\test\\akiec\\ISIC_0025825.jpg",
+        "y_true": "akiec",
+        "y_pred": "akiec",
+        "y_true_cn": "光化性角化病 / 鲍恩病",
+        "y_pred_cn": "光化性角化病 / 鲍恩病",
+        "conf": 0.844,
+        "top3": [
+          {
+            "class": "akiec",
+            "score": 0.844
+          },
+          {
+            "class": "bkl",
+            "score": 0.1019
+          },
+          {
+            "class": "df",
+            "score": 0.0269
+          }
+        ]
+      },
+      {
+        "image_id": "ISIC_0026327",
+        "path": "dataset\\test\\akiec\\ISIC_0026327.jpg",
+        "y_true": "akiec",
+        "y_pred": "akiec",
+        "y_true_cn": "光化性角化病 / 鲍恩病",
+        "y_pred_cn": "光化性角化病 / 鲍恩病",
+        "conf": 0.9082,
+        "top3": [
+          {
+            "class": "akiec",
+            "score": 0.9082
+          },
+          {
+            "class": "df",
+            "score": 0.0496
+          },
+          {
+            "class": "bcc",
+            "score": 0.0204
+          }
+        ]
+      },
+      {
+        "image_id": "ISIC_0026466",
+        "path": "dataset\\test\\akiec\\ISIC_0026466.jpg",
+        "y_true": "akiec",
+        "y_pred": "akiec",
+        "y_true_cn": "光化性角化病 / 鲍恩病",
+        "y_pred_cn": "光化性角化病 / 鲍恩病",
+        "conf": 0.7494,
+        "top3": [
+          {
+            "class": "akiec",
+            "score": 0.7494
+          },
+          {
+            "class": "bcc",
+            "score": 0.0826
+          },
+          {
+            "class": "bkl",
+            "score": 0.0504
+          }
+        ]
+      }
+    ],
+    "wrong": [
+      {
+        "image_id": "ISIC_0024709",
+        "path": "dataset\\test\\bkl\\ISIC_0024709.jpg",
+        "y_true": "bkl",
+        "y_pred": "df",
+        "y_true_cn": "良性角化样病变",
+        "y_pred_cn": "皮肤纤维瘤",
+        "conf": 0.9987,
+        "top3": [
+          {
+            "class": "df",
+            "score": 0.9987
+          },
+          {
+            "class": "bcc",
+            "score": 0.0004
+          },
+          {
+            "class": "nv",
+            "score": 0.0004
+          }
+        ]
+      },
+      {
+        "image_id": "ISIC_0029915",
+        "path": "dataset\\test\\akiec\\ISIC_0029915.jpg",
+        "y_true": "akiec",
+        "y_pred": "df",
+        "y_true_cn": "光化性角化病 / 鲍恩病",
+        "y_pred_cn": "皮肤纤维瘤",
+        "conf": 0.988,
+        "top3": [
+          {
+            "class": "df",
+            "score": 0.988
+          },
+          {
+            "class": "bcc",
+            "score": 0.0042
+          },
+          {
+            "class": "nv",
+            "score": 0.0031
+          }
+        ]
+      },
+      {
+        "image_id": "ISIC_0031888",
+        "path": "dataset\\test\\bkl\\ISIC_0031888.jpg",
+        "y_true": "bkl",
+        "y_pred": "akiec",
+        "y_true_cn": "良性角化样病变",
+        "y_pred_cn": "光化性角化病 / 鲍恩病",
+        "conf": 0.9467,
+        "top3": [
+          {
+            "class": "akiec",
+            "score": 0.9467
+          },
+          {
+            "class": "bkl",
+            "score": 0.0303
+          },
+          {
+            "class": "mel",
+            "score": 0.0145
+          }
+        ]
+      },
+      {
+        "image_id": "ISIC_0031245",
+        "path": "dataset\\test\\bcc\\ISIC_0031245.jpg",
+        "y_true": "bcc",
+        "y_pred": "akiec",
+        "y_true_cn": "基底细胞癌",
+        "y_pred_cn": "光化性角化病 / 鲍恩病",
+        "conf": 0.945,
+        "top3": [
+          {
+            "class": "akiec",
+            "score": 0.945
+          },
+          {
+            "class": "df",
+            "score": 0.0329
+          },
+          {
+            "class": "bcc",
+            "score": 0.0099
+          }
+        ]
+      },
+      {
+        "image_id": "ISIC_0029412",
+        "path": "dataset\\test\\bcc\\ISIC_0029412.jpg",
+        "y_true": "bcc",
+        "y_pred": "akiec",
+        "y_true_cn": "基底细胞癌",
+        "y_pred_cn": "光化性角化病 / 鲍恩病",
+        "conf": 0.9295,
+        "top3": [
+          {
+            "class": "akiec",
+            "score": 0.9295
+          },
+          {
+            "class": "bkl",
+            "score": 0.0367
+          },
+          {
+            "class": "mel",
+            "score": 0.0142
+          }
+        ]
+      }
+    ]
+  }
+}

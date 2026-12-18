@@ -1,0 +1,117 @@
+{
+  "base_url": "http://127.0.0.1:5000",
+  "results": [
+    {
+      "id": "T01",
+      "name": "健康检查",
+      "input": "GET /health",
+      "expected": "HTTP 200 且 model_loaded=true",
+      "actual": "HTTP 200, status=ok, model_loaded=True",
+      "passed": true
+    },
+    {
+      "id": "T02",
+      "name": "模型信息接口",
+      "input": "GET /model-info",
+      "expected": "返回模型名称、输入尺寸与 7 个类别",
+      "actual": "HTTP 200, model=SkinLesionResNet18, input=112, classes=7",
+      "passed": true
+    },
+    {
+      "id": "T03",
+      "name": "正常 JPG 推理",
+      "input": "akiec__ISIC_0024539.jpg (47 KB)",
+      "expected": "HTTP 200，返回类别、置信度、Top-3 与耗时",
+      "actual": "HTTP 200, pred=bkl, conf=0.5639, top3=3, latency=66.5ms",
+      "passed": true
+    },
+    {
+      "id": "T04",
+      "name": "正常 PNG 推理",
+      "input": "由样例转换的 PNG（296 KB）",
+      "expected": "HTTP 200 且返回预测结果",
+      "actual": "HTTP 200, pred=bkl, conf=0.5639",
+      "passed": true
+    },
+    {
+      "id": "T05",
+      "name": "超大文件拦截",
+      "input": "9 MB 的 JPG 文件",
+      "expected": "HTTP 413 并提示文件过大",
+      "actual": "HTTP 413, error=图片过大，单个文件不能超过 8 MB，请压缩后重试。",
+      "passed": true
+    },
+    {
+      "id": "T06",
+      "name": "伪造扩展名校验",
+      "input": "文本内容命名为 fake.jpg",
+      "expected": "HTTP 400 并提示图片无效",
+      "actual": "HTTP 400, error=图片文件已损坏或不是有效的图像，请更换图片。",
+      "passed": true
+    },
+    {
+      "id": "T07",
+      "name": "不支持格式校验",
+      "input": "note.txt 文本文件",
+      "expected": "HTTP 400 并提示格式不支持",
+      "actual": "HTTP 400, error=不支持的文件格式 .txt，仅支持 JPG / JPEG /",
+      "passed": true
+    },
+    {
+      "id": "T08",
+      "name": "空文件校验",
+      "input": "0 字节 empty.jpg",
+      "expected": "HTTP 400 并提示文件为空",
+      "actual": "HTTP 400, error=文件内容为空，请重新选择图片。",
+      "passed": true
+    },
+    {
+      "id": "T09",
+      "name": "缺少文件字段",
+      "input": "POST /predict 不带 file",
+      "expected": "HTTP 400 并提示未收到文件",
+      "actual": "HTTP 400, error=未收到图片文件，请选择一张图片后重试。",
+      "passed": true
+    },
+    {
+      "id": "T10",
+      "name": "过低分辨率校验",
+      "input": "16×16 的 JPG 图片",
+      "expected": "HTTP 400 并提示分辨率过低",
+      "actual": "HTTP 400, error=图片分辨率过低（最短边需不小于 32 像素）。",
+      "passed": true
+    },
+    {
+      "id": "T11",
+      "name": "未知接口处理",
+      "input": "GET /not-exist-api",
+      "expected": "HTTP 404",
+      "actual": "HTTP 404",
+      "passed": true
+    },
+    {
+      "id": "T12",
+      "name": "多类别样例批量推理",
+      "input": "14 张测试样例（7 类各 2 张）",
+      "expected": "全部返回有效结果",
+      "actual": "akiec:['bkl', 'nv']; bcc:['bcc', 'bcc']; bkl:['nv', 'mel']; df:['bcc', 'df']; mel:['nv', 'mel']; nv:['nv', 'nv']; vasc:['vasc', 'vasc']",
+      "passed": true
+    },
+    {
+      "id": "T13",
+      "name": "接口耗时统计",
+      "input": "14 张样例各请求 3 次",
+      "expected": "记录均值/中位数/P95",
+      "actual": "mean=52.2ms, median=50.0ms, p95=70.0ms",
+      "passed": true
+    }
+  ],
+  "latency": {
+    "n": 42,
+    "mean_ms": 52.2,
+    "median_ms": 50.0,
+    "p95_ms": 70.0,
+    "max_ms": 122.4
+  },
+  "time": "2026-12-18 17:57:20"
+}

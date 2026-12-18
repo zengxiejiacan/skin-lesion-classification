@@ -1,0 +1,35 @@
+[16:53:55] run=mobilenetv3s_freeze1_112 device=cpu train=3499 val=1501 arch=mobilenet_v3_small
+[16:53:56] freeze backbone for first 1 epochs
+[16:53:56] class weights: [1.104, 0.88, 0.602, 1.892, 0.599, 0.244, 1.679] from counts [229, 360, 769, 78, 779, 4691, 99]
+[16:54:30]   epoch 1 step 50/110 loss=1.8179 acc=0.6144
+[16:55:19]   epoch 1 step 100/110 loss=1.7552 acc=0.6234
+[16:55:27]   epoch 1 step 110/110 loss=1.7529 acc=0.6239
+[16:55:52] epoch 1/6 lr=0.000300 train_loss=1.7529 train_acc=0.6239 train_f1=0.2526 | val_loss=1.5077 val_acc=0.6895 val_f1=0.2519 | 115.9s
+[16:55:52]   -> new best (val macro-F1=0.2519) saved to runs\mobilenetv3s_freeze1_112\best.pth
+[16:55:52] epoch 2: unfreeze backbone, rebuild optimizer/scheduler (remaining 5 epochs)
+[16:57:10]   epoch 2 step 50/110 loss=1.6215 acc=0.6388
+[16:58:08]   epoch 2 step 100/110 loss=1.5727 acc=0.6569
+[16:58:19]   epoch 2 step 110/110 loss=1.5670 acc=0.6573
+[16:58:38] epoch 2/6 lr=0.000300 train_loss=1.5670 train_acc=0.6573 train_f1=0.3725 | val_loss=1.3180 val_acc=0.7495 val_f1=0.4135 | 165.9s
+[16:58:38]   -> new best (val macro-F1=0.4135) saved to runs\mobilenetv3s_freeze1_112\best.pth
+[16:59:38]   epoch 3 step 50/110 loss=1.3784 acc=0.7144
+[17:00:37]   epoch 3 step 100/110 loss=1.4022 acc=0.7125
+[17:01:05]   epoch 3 step 110/110 loss=1.3891 acc=0.7173
+[17:02:01] epoch 3/6 lr=0.000272 train_loss=1.3891 train_acc=0.7173 train_f1=0.5139 | val_loss=1.2531 val_acc=0.7695 val_f1=0.4653 | 203.6s
+[17:02:01]   -> new best (val macro-F1=0.4653) saved to runs\mobilenetv3s_freeze1_112\best.pth
+[17:04:05]   epoch 4 step 50/110 loss=1.2784 acc=0.7394
+[17:06:08]   epoch 4 step 100/110 loss=1.2804 acc=0.7366
+[17:06:33]   epoch 4 step 110/110 loss=1.2868 acc=0.7374
+[17:07:21] epoch 4/6 lr=0.000197 train_loss=1.2868 train_acc=0.7374 train_f1=0.5652 | val_loss=1.2018 val_acc=0.7955 val_f1=0.5592 | 319.2s
+[17:07:21]   -> new best (val macro-F1=0.5592) saved to runs\mobilenetv3s_freeze1_112\best.pth
+[17:09:10]   epoch 5 step 50/110 loss=1.2284 acc=0.7619
+[17:10:54]   epoch 5 step 100/110 loss=1.2438 acc=0.7528
+[17:11:09]   epoch 5 step 110/110 loss=1.2398 acc=0.7548
+[17:11:31] epoch 5/6 lr=0.000106 train_loss=1.2398 train_acc=0.7548 train_f1=0.5933 | val_loss=1.1927 val_acc=0.8028 val_f1=0.5922 | 250.6s
+[17:11:31]   -> new best (val macro-F1=0.5922) saved to runs\mobilenetv3s_freeze1_112\best.pth
+[17:12:41]   epoch 6 step 50/110 loss=1.1999 acc=0.7762
+[17:13:53]   epoch 6 step 100/110 loss=1.2063 acc=0.7709
+[17:14:06]   epoch 6 step 110/110 loss=1.2011 acc=0.7719
+[17:14:29] epoch 6/6 lr=0.000031 train_loss=1.2011 train_acc=0.7719 train_f1=0.6242 | val_loss=1.1749 val_acc=0.8095 val_f1=0.6263 | 177.3s
+[17:14:29]   -> new best (val macro-F1=0.6263) saved to runs\mobilenetv3s_freeze1_112\best.pth
+[17:14:29] FINISHED run=mobilenetv3s_freeze1_112 best_epoch=6 best_val_macro_f1=0.6263

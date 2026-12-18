@@ -1,0 +1,43 @@
+[16:53:55] run=smallcnn_baseline_96 device=cpu train=3499 val=1501 arch=smallcnn
+[16:53:55] class weights: [1.104, 0.88, 0.602, 1.892, 0.599, 0.244, 1.679] from counts [229, 360, 769, 78, 779, 4691, 99]
+[16:55:05]   epoch 1 step 50/110 loss=1.8709 acc=0.5744
+[16:56:22]   epoch 1 step 100/110 loss=1.8295 acc=0.5959
+[16:56:36]   epoch 1 step 110/110 loss=1.8230 acc=0.6005
+[16:57:08] epoch 1/8 lr=0.001000 train_loss=1.8230 train_acc=0.6005 train_f1=0.1919 | val_loss=1.3975 val_acc=0.6835 val_f1=0.1721 | 192.6s
+[16:57:08]   -> new best (val macro-F1=0.1721) saved to runs\smallcnn_baseline_96\best.pth
+[16:58:12]   epoch 2 step 50/110 loss=1.7407 acc=0.6369
+[16:59:14]   epoch 2 step 100/110 loss=1.7363 acc=0.6353
+[16:59:26]   epoch 2 step 110/110 loss=1.7337 acc=0.6290
+[16:59:56] epoch 2/8 lr=0.000962 train_loss=1.7337 train_acc=0.6290 train_f1=0.2079 | val_loss=1.3592 val_acc=0.7282 val_f1=0.2779 | 167.7s
+[16:59:56]   -> new best (val macro-F1=0.2779) saved to runs\smallcnn_baseline_96\best.pth
+[17:01:15]   epoch 3 step 50/110 loss=1.6806 acc=0.6319
+[17:02:44]   epoch 3 step 100/110 loss=1.6835 acc=0.6400
+[17:03:00]   epoch 3 step 110/110 loss=1.6839 acc=0.6425
+[17:03:40] epoch 3/8 lr=0.000855 train_loss=1.6839 train_acc=0.6425 train_f1=0.2635 | val_loss=1.3378 val_acc=0.7262 val_f1=0.2875 | 223.8s
+[17:03:40]   -> new best (val macro-F1=0.2875) saved to runs\smallcnn_baseline_96\best.pth
+[17:05:10]   epoch 4 step 50/110 loss=1.6852 acc=0.6456
+[17:06:29]   epoch 4 step 100/110 loss=1.6535 acc=0.6422
+[17:06:45]   epoch 4 step 110/110 loss=1.6483 acc=0.6459
+[17:07:25] epoch 4/8 lr=0.000694 train_loss=1.6483 train_acc=0.6459 train_f1=0.2996 | val_loss=1.2956 val_acc=0.7402 val_f1=0.3435 | 225.1s
+[17:07:25]   -> new best (val macro-F1=0.3435) saved to runs\smallcnn_baseline_96\best.pth
+[17:08:47]   epoch 5 step 50/110 loss=1.6124 acc=0.6531
+[17:10:22]   epoch 5 step 100/110 loss=1.6210 acc=0.6475
+[17:10:38]   epoch 5 step 110/110 loss=1.6199 acc=0.6493
+[17:11:11] epoch 5/8 lr=0.000505 train_loss=1.6199 train_acc=0.6493 train_f1=0.3302 | val_loss=1.2795 val_acc=0.7382 val_f1=0.3566 | 226.2s
+[17:11:11]   -> new best (val macro-F1=0.3566) saved to runs\smallcnn_baseline_96\best.pth
+[17:12:20]   epoch 6 step 50/110 loss=1.6097 acc=0.6444
+[17:13:30]   epoch 6 step 100/110 loss=1.6111 acc=0.6462
+[17:13:43]   epoch 6 step 110/110 loss=1.5972 acc=0.6542
+[17:14:15] epoch 6/8 lr=0.000316 train_loss=1.5972 train_acc=0.6542 train_f1=0.3307 | val_loss=1.2480 val_acc=0.7595 val_f1=0.3959 | 183.5s
+[17:14:15]   -> new best (val macro-F1=0.3959) saved to runs\smallcnn_baseline_96\best.pth
+[17:15:42]   epoch 7 step 50/110 loss=1.5886 acc=0.6700
+[17:17:19]   epoch 7 step 100/110 loss=1.5800 acc=0.6691
+[17:17:37]   epoch 7 step 110/110 loss=1.5788 acc=0.6702
+[17:18:19] epoch 7/8 lr=0.000155 train_loss=1.5788 train_acc=0.6702 train_f1=0.3425 | val_loss=1.2434 val_acc=0.7648 val_f1=0.4113 | 244.4s
+[17:18:19]   -> new best (val macro-F1=0.4113) saved to runs\smallcnn_baseline_96\best.pth
+[17:20:19]   epoch 8 step 50/110 loss=1.5588 acc=0.6913
+[17:22:03]   epoch 8 step 100/110 loss=1.5551 acc=0.6816
+[17:22:22]   epoch 8 step 110/110 loss=1.5593 acc=0.6788
+[17:23:06] epoch 8/8 lr=0.000048 train_loss=1.5593 train_acc=0.6788 train_f1=0.3586 | val_loss=1.2349 val_acc=0.7702 val_f1=0.4322 | 286.6s
+[17:23:06]   -> new best (val macro-F1=0.4322) saved to runs\smallcnn_baseline_96\best.pth
+[17:23:06] FINISHED run=smallcnn_baseline_96 best_epoch=8 best_val_macro_f1=0.4322

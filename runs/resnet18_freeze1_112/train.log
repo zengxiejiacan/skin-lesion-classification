@@ -1,0 +1,34 @@
+[17:15:12] run=resnet18_freeze1_112 device=cpu train=3499 val=1501 arch=resnet18
+[17:15:13] freeze backbone for first 1 epochs
+[17:15:15] class weights: [1.104, 0.88, 0.602, 1.892, 0.599, 0.244, 1.679] from counts [229, 360, 769, 78, 779, 4691, 99]
+[17:16:51]   epoch 1 step 50/110 loss=2.0922 acc=0.4800
+[17:18:31]   epoch 1 step 100/110 loss=2.0126 acc=0.5206
+[17:19:10]   epoch 1 step 110/110 loss=2.0128 acc=0.5264
+[17:20:43] epoch 1/6 lr=0.000300 train_loss=2.0128 train_acc=0.5264 train_f1=0.1745 | val_loss=1.6853 val_acc=0.6183 val_f1=0.2265 | 327.9s
+[17:20:43]   -> new best (val macro-F1=0.2265) saved to runs\resnet18_freeze1_112\best.pth
+[17:20:43] epoch 2: unfreeze backbone, rebuild optimizer/scheduler (remaining 5 epochs)
+[17:23:59]   epoch 2 step 50/110 loss=1.7451 acc=0.6069
+[17:26:27]   epoch 2 step 100/110 loss=1.6414 acc=0.6266
+[17:26:56]   epoch 2 step 110/110 loss=1.6442 acc=0.6265
+[17:27:47] epoch 2/6 lr=0.000300 train_loss=1.6442 train_acc=0.6265 train_f1=0.3631 | val_loss=1.2285 val_acc=0.7881 val_f1=0.4867 | 424.2s
+[17:27:47]   -> new best (val macro-F1=0.4867) saved to runs\resnet18_freeze1_112\best.pth
+[17:30:24]   epoch 3 step 50/110 loss=1.3883 acc=0.7013
+[17:32:32]   epoch 3 step 100/110 loss=1.3987 acc=0.7031
+[17:32:55]   epoch 3 step 110/110 loss=1.4005 acc=0.7033
+[17:33:42] epoch 3/6 lr=0.000272 train_loss=1.4005 train_acc=0.7033 train_f1=0.4912 | val_loss=1.1933 val_acc=0.7881 val_f1=0.5235 | 354.8s
+[17:33:42]   -> new best (val macro-F1=0.5235) saved to runs\resnet18_freeze1_112\best.pth
+[17:35:57]   epoch 4 step 50/110 loss=1.3614 acc=0.7100
+[17:38:07]   epoch 4 step 100/110 loss=1.3234 acc=0.7175
+[17:38:29]   epoch 4 step 110/110 loss=1.3191 acc=0.7185
+[17:39:10] epoch 4/6 lr=0.000197 train_loss=1.3191 train_acc=0.7185 train_f1=0.5354 | val_loss=1.1324 val_acc=0.7988 val_f1=0.5872 | 327.7s
+[17:39:10]   -> new best (val macro-F1=0.5872) saved to runs\resnet18_freeze1_112\best.pth
+[17:41:21]   epoch 5 step 50/110 loss=1.1997 acc=0.7619
+[17:43:25]   epoch 5 step 100/110 loss=1.2023 acc=0.7578
+[17:43:49]   epoch 5 step 110/110 loss=1.2028 acc=0.7568
+[17:44:32] epoch 5/6 lr=0.000106 train_loss=1.2028 train_acc=0.7568 train_f1=0.6185 | val_loss=1.1467 val_acc=0.8008 val_f1=0.5849 | 322.3s
+[17:46:40]   epoch 6 step 50/110 loss=1.0816 acc=0.7963
+[17:48:48]   epoch 6 step 100/110 loss=1.1063 acc=0.7922
+[17:49:12]   epoch 6 step 110/110 loss=1.0989 acc=0.7968
+[17:49:57] epoch 6/6 lr=0.000031 train_loss=1.0989 train_acc=0.7968 train_f1=0.7011 | val_loss=1.1298 val_acc=0.8141 val_f1=0.6455 | 324.4s
+[17:49:57]   -> new best (val macro-F1=0.6455) saved to runs\resnet18_freeze1_112\best.pth
+[17:49:57] FINISHED run=resnet18_freeze1_112 best_epoch=6 best_val_macro_f1=0.6455
