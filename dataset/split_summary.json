@@ -1,0 +1,91 @@
+{
+  "dataset": "HAM10000",
+  "classes": [
+    {
+      "code": "akiec",
+      "name_en": "Actinic keratoses",
+      "name_cn": "光化性角化病 / 鲍恩病"
+    },
+    {
+      "code": "bcc",
+      "name_en": "Basal cell carcinoma",
+      "name_cn": "基底细胞癌"
+    },
+    {
+      "code": "bkl",
+      "name_en": "Benign keratosis-like lesions",
+      "name_cn": "良性角化样病变"
+    },
+    {
+      "code": "df",
+      "name_en": "Dermatofibroma",
+      "name_cn": "皮肤纤维瘤"
+    },
+    {
+      "code": "mel",
+      "name_en": "Melanoma",
+      "name_cn": "黑色素瘤"
+    },
+    {
+      "code": "nv",
+      "name_en": "Melanocytic nevi",
+      "name_cn": "黑素细胞痣"
+    },
+    {
+      "code": "vasc",
+      "name_en": "Vascular lesions",
+      "name_cn": "血管性病变"
+    }
+  ],
+  "counts": {
+    "akiec": {
+      "train": 229,
+      "val": 49,
+      "test": 49
+    },
+    "bcc": {
+      "train": 360,
+      "val": 77,
+      "test": 77
+    },
+    "bkl": {
+      "train": 769,
+      "val": 165,
+      "test": 165
+    },
+    "df": {
+      "train": 78,
+      "val": 17,
+      "test": 16
+    },
+    "mel": {
+      "train": 779,
+      "val": 167,
+      "test": 167
+    },
+    "nv": {
+      "train": 4691,
+      "val": 1005,
+      "test": 1005
+    },
+    "vasc": {
+      "train": 99,
+      "val": 21,
+      "test": 21
+    }
+  },
+  "totals": {
+    "train": 7005,
+    "val": 1501,
+    "test": 1500,
+    "all": 10006
+  },
+  "lesions": 7467,
+  "cleaning": {
+    "raw_files": 10006,
+    "near_duplicate_pairs_merged": 1150
+  },
+  "split_seed": 42,
+  "split_ratio": "70% / 15% / 15%",
+  "split_rule": "按 lesion_id 整组分层划分，同病灶图像不跨集合；同类别内 dHash 汉明距离<=3 的图像并入同组"
+}

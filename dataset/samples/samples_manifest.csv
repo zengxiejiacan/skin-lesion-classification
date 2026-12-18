@@ -1,0 +1,15 @@
+filename,class_code,class_name_en,class_name_cn,image_id,split
+akiec__ISIC_0024539.jpg,akiec,Actinic keratoses,光化性角化病 / 鲍恩病,ISIC_0024539,test
+akiec__ISIC_0024562.jpg,akiec,Actinic keratoses,光化性角化病 / 鲍恩病,ISIC_0024562,test
+bcc__ISIC_0024436.jpg,bcc,Basal cell carcinoma,基底细胞癌,ISIC_0024436,test
+bcc__ISIC_0024632.jpg,bcc,Basal cell carcinoma,基底细胞癌,ISIC_0024632,test
+bkl__ISIC_0024383.jpg,bkl,Benign keratosis-like lesions,良性角化样病变,ISIC_0024383,test
+bkl__ISIC_0024453.jpg,bkl,Benign keratosis-like lesions,良性角化样病变,ISIC_0024453,test
+df__ISIC_0025154.jpg,df,Dermatofibroma,皮肤纤维瘤,ISIC_0025154,test
+df__ISIC_0025302.jpg,df,Dermatofibroma,皮肤纤维瘤,ISIC_0025302,test
+mel__ISIC_0024313.jpg,mel,Melanoma,黑色素瘤,ISIC_0024313,test
+mel__ISIC_0024315.jpg,mel,Melanoma,黑色素瘤,ISIC_0024315,test
+nv__ISIC_0024306.jpg,nv,Melanocytic nevi,黑素细胞痣,ISIC_0024306,test
+nv__ISIC_0024319.jpg,nv,Melanocytic nevi,黑素细胞痣,ISIC_0024319,test
+vasc__ISIC_0024375.jpg,vasc,Vascular lesions,血管性病变,ISIC_0024375,test
+vasc__ISIC_0025249.jpg,vasc,Vascular lesions,血管性病变,ISIC_0025249,test
