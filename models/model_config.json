@@ -1,0 +1,65 @@
+{
+  "arch": "resnet18",
+  "model_name": "SkinLesionResNet18",
+  "num_classes": 7,
+  "input_size": 112,
+  "dropout": 0.3,
+  "class_codes": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "class_names_cn": [
+    "光化性角化病 / 鲍恩病",
+    "基底细胞癌",
+    "良性角化样病变",
+    "皮肤纤维瘤",
+    "黑色素瘤",
+    "黑素细胞痣",
+    "血管性病变"
+  ],
+  "class_names_en": [
+    "Actinic keratoses",
+    "Basal cell carcinoma",
+    "Benign keratosis-like lesions",
+    "Dermatofibroma",
+    "Melanoma",
+    "Melanocytic nevi",
+    "Vascular lesions"
+  ],
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "version": "v1.0",
+  "run_name": "resnet18_freeze1_112",
+  "epoch": 6,
+  "val_metrics": {
+    "loss": 1.1298005125031798,
+    "accuracy": 0.8141239173884077,
+    "macro_f1": 0.6455485854054928,
+    "macro_recall": 0.6637686617918447
+  },
+  "train_config": {
+    "epochs": 6,
+    "lr": 0.0003,
+    "batch_size": 32,
+    "optimizer": "adamw",
+    "scheduler": "cosine",
+    "label_smoothing": 0.05,
+    "weight_decay": 0.0001,
+    "pretrained": true
+  },
+  "params_total": 11180103,
+  "saved_at": "2026-12-18 17:49:57"
+}
