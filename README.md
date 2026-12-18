@@ -50,7 +50,7 @@ skin-lesion-classification/
 │  ├─ figures/                   # 报告插图
 │  └─ screenshots/               # 运行截图（TensorBoard、前端、推理结果）
 ├─ video/
-│  ├─ 班级_皮肤病变图像分类_演示.mp4   # 演示视频（5 分 46 秒，1080p，含配音字幕）
+│  ├─ 25大数据(本)_皮肤病变图像分类_演示.mp4   # 演示视频（5 分 46 秒，1080p，含配音字幕）
 │  └─ 演示视频链接.txt            # 视频说明与可选网盘链接
 └─ checksums.txt                 # 关键文件 SHA-256
 ```
