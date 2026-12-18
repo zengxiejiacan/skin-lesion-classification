@@ -248,4 +248,4 @@ net, meta, state = load_checkpoint("models/best_model.pth", map_location="cpu")
 
 ## 项目链接
 
-- GitHub：`https://github.com/<待填写>`（见 `source_repository.txt`）
+- GitHub：<https://github.com/zengxiejiacan/skin-lesion-classification>（公开仓库，`main` 分支为最终提交版本，另见 `source_repository.txt`）

@@ -1,4 +1,4 @@
 平台：GitHub
-项目地址：https://github.com/<username>/skin-lesion-classification
+项目地址：https://github.com/zengxiejiacan/skin-lesion-classification
 仓库可见性：公开
-说明：完整源代码（含提交历史）已推送至上述仓库；提交前请将 <username> 替换为实际 GitHub 用户名。
+说明：完整源代码（含提交历史，main 分支）已推送至上述仓库，可直接通过浏览器访问或 git clone。
