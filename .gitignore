@@ -1,0 +1,17 @@
+# 原始数据与缓存不进入版本库（数据集体积较大，通过 prepare_data.py 获取与整理）
+data_raw/
+dataset/train/
+dataset/val/
+dataset/test/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.vscode/
+*.log
+!runs/**/train.log
+
+# 各实验的中间权重不进入版本库（最终模型见 models/best_model.pth，重新训练会重新生成）
+runs/*/best.pth
+runs/*/last.pth
